@@ -1,19 +1,44 @@
 name: Update latest user agents
 on:
+  # Run by hand: Actions tab > "Update latest user agents" > Run workflow.
+  workflow_dispatch:
+  # Re-run when the updater itself changes (not on every commit, so the
+  # bot's own data commits never trigger an extra run).
   push:
     branches:
       - main
+    paths:
+      - update.py
+      - requirements.txt
+      - .github/workflows/update.yml
+  # Daily at 05:23 UTC (06:23 Paris in winter, 07:23 in summer). An odd minute
+  # instead of 00:00, when GitHub's scheduler is busiest and delays or drops runs.
   schedule:
-    - cron:  '0 0 * * *'
+    - cron: '23 5 * * *'
+
+# The script commits user-agents.json to main and gh-pages through the API,
+# so the token needs write access even if the repository default is read-only.
+permissions:
+  contents: write
+
+# Never let two runs write the same file at once.
+concurrency:
+  group: update-user-agents
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Update latest user agents
+    # Only in this repository: a fork of it does not run the schedule.
+    if: github.repository == 'ProtagNeptune/user-agents'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+          cache: pip
       - run: python --version
       - run: pip install -r requirements.txt
       - run: python update.py

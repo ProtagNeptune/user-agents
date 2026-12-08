@@ -1,8 +1,16 @@
-# jnrbsn/user-agents
+# ProtagNeptune/user-agents
 
 Latest user agent strings for major browsers and OSs; checks for updates daily:
 
-<https://jnrbsn.github.io/user-agents/user-agents.json>
+<https://protagneptune.github.io/user-agents/user-agents.json>
+
+This is a fork of [jnrbsn/user-agents](https://github.com/jnrbsn/user-agents).
+Its own GitHub Actions workflow updates `user-agents.json` on `main` and
+`gh-pages` every day at 05:23 UTC, and only commits when a browser version
+changes. To run it by hand: Actions tab, "Update latest user agents",
+"Run workflow".
+
+The notes below are from the original repository.
 
 ## Update 2026-07-12
 
